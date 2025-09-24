@@ -1,121 +1,120 @@
 # Assistente de IA Generativa para WhatsApp com AWS
 
-## Para que serve esta solução?
+## Sobre o Projeto
 
-Esta solução permite criar um **assistente virtual inteligente** que funciona diretamente no WhatsApp, capaz de:
+Esta solução permite criar um **assistente virtual inteligente** que funciona diretamente no WhatsApp, utilizando serviços AWS e IA generativa para processar diferentes tipos de conteúdo.
 
-### Conversas Naturais
-- Responder perguntas em português brasileiro
-- Manter contexto da conversa
-- Entender linguagem natural e gírias
+## Funcionalidades
 
-### Processamento de Áudio
-- Transcrever notas de voz automaticamente
-- Responder ao conteúdo transcrito
-- Suporte a múltiplos idiomas
+- **Conversas Naturais**: Responde perguntas em português brasileiro com contexto
+- **Processamento de Áudio**: Transcreve notas de voz automaticamente
+- **Análise de Imagens**: Descreve fotos e identifica objetos
+- **Processamento de Documentos**: Extrai informações de PDFs
 
-### Análise de Imagens
-- Descrever fotos enviadas
-- Identificar objetos, pessoas, textos
-- Responder perguntas sobre imagens
-
-### Processamento de Documentos
-- Extrair informações de PDFs
-- Resumir documentos
-- Responder perguntas sobre o conteúdo
-
-## Casos de Uso Práticos
+## Casos de Uso
 
 - **Atendimento ao Cliente**: Resposta automática 24/7
 - **Suporte Técnico**: Diagnóstico inicial de problemas
 - **Educação**: Tutor virtual para estudantes
 - **Vendas**: Qualificação de leads e informações de produtos
-- **Assistente Pessoal**: Lembretes, agendamentos, consultas
 
 ## Arquitetura
 
-```mermaid
-graph LR
-    A[Usuário WhatsApp] --> B[WhatsApp Business API]
-    B --> C[API Gateway]
-    C --> D[Lambda Function]
-    D --> E[DynamoDB]
-    D --> F[S3 Bucket]
-    D --> G[Amazon Bedrock]
-    D --> H[Amazon Transcribe]
-    
-    subgraph "AWS Cloud"
-        C
-        D
-        E
-        F
-        G
-        H
-    end
-    
-    style A fill:#e1d5e7
-    style B fill:#fff2cc
-    style C fill:#dae8fc
-    style D fill:#d5e8d4
-    style E fill:#f8cecc
-    style F fill:#f8cecc
-    style G fill:#ffe6cc
-    style H fill:#ffe6cc
-```
+![Arquitetura da Solução](arquitetura.png)
 
-A solução utiliza uma arquitetura serverless na AWS:
-- **API Gateway**: Recebe webhooks do WhatsApp
-- **Lambda**: Processa mensagens e integra com IA
-- **DynamoDB**: Armazena histórico de conversas
-- **S3**: Guarda arquivos de mídia
-- **Bedrock**: IA generativa (Claude 3.5)
-- **Transcribe**: Converte áudio em texto
+### Componentes AWS
 
-## Deploy Rápido
+- **API Gateway**: Recebe webhooks do WhatsApp Business API
+- **Lambda Function**: Processa mensagens e integra com serviços de IA
+- **DynamoDB**: Armazena histórico de conversas e metadados
+- **S3**: Guarda arquivos de mídia (áudio, imagem, documentos)
+- **Amazon Bedrock**: IA generativa (Claude 3.5 Sonnet)
+- **Amazon Transcribe**: Converte áudio em texto
 
-```bash
-# 1. Configure suas credenciais
-cp terraform.tfvars.example terraform.tfvars
-# Edite com seu token WhatsApp
+## Deploy
 
-# 2. Deploy automático
-./deploy.sh
+### Pré-requisitos
 
-# 3. Configure webhook no WhatsApp
-# Use a URL que aparecerá no final do deploy
-```
-
-## Pré-requisitos
-
-- [Terraform](https://terraform.io) instalado
+- [Terraform](https://terraform.io) >= 1.0
 - [AWS CLI](https://aws.amazon.com/cli/) configurado
-- Token WhatsApp Business API
+- Token do WhatsApp Business API
+
+### Configuração
+
+1. **Clone o repositório**
+```bash
+git clone https://github.com/01001102/whatsapp-ai-assistant-terraform.git
+cd whatsapp-ai-assistant-terraform
+```
+
+2. **Configure as variáveis**
+```bash
+cp terraform.tfvars.example terraform.tfvars
+# Edite terraform.tfvars com seus tokens
+```
+
+3. **Execute o deploy**
+```bash
+./deploy.sh
+```
+
+4. **Configure o webhook no WhatsApp**
+Use a URL retornada pelo comando anterior no painel do WhatsApp Business API.
+
+## Variáveis de Configuração
+
+```hcl
+aws_region = "us-east-1"
+project_name = "whatsapp-ai-assistant"
+whatsapp_token = "SEU_TOKEN_WHATSAPP"
+whatsapp_verify_token = "SEU_TOKEN_VERIFICACAO"
+```
 
 ## Custos Estimados
-- **Desenvolvimento/Teste**: ~$5-10/mês
-- **Produção (1000 msgs/dia)**: ~$20-50/mês
-- **Escala empresarial**: Varia conforme uso
+
+| Ambiente | Uso | Custo Mensal |
+|----------|-----|--------------|
+| Desenvolvimento | Testes básicos | $5-10 |
+| Produção | 1000 msgs/dia | $20-50 |
+| Empresarial | Alto volume | Varia conforme uso |
+
+## Tecnologias Utilizadas
+
+- **Terraform**: Infraestrutura como código
+- **Python**: Linguagem da função Lambda
+- **AWS Lambda**: Computação serverless
+- **Amazon Bedrock**: IA generativa
+- **Amazon DynamoDB**: Banco NoSQL
+- **Amazon S3**: Armazenamento de objetos
+- **Amazon Transcribe**: Conversão de fala para texto
+- **API Gateway**: Gateway de APIs
+
+## Estrutura do Projeto
+
+```
+├── main.tf                    # Infraestrutura principal
+├── variables.tf               # Variáveis do Terraform
+├── outputs.tf                 # Outputs da infraestrutura
+├── lambda_function.py         # Código da função Lambda
+├── requirements.txt           # Dependências Python
+├── terraform.tfvars.example   # Exemplo de configuração
+├── deploy.sh                  # Script de deploy
+├── arquitetura.png           # Diagrama da arquitetura
+└── README.md                 # Documentação
+```
 
 ## Limpeza
+
+Para remover todos os recursos criados:
 
 ```bash
 terraform destroy
 ```
 
----
-
-**Obrigado!**
-
-**Atenciosamente,**
-
-[Eli](https://www.linkedin.com/in/lizfue/)
-
----
-
-## Segurança
-
-Veja [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) para mais informações.
-
 ## Licença
 
-Esta biblioteca está licenciada sob a Licença MIT-0. Veja o arquivo LICENSE.
+Este projeto está licenciado sob a Licença MIT-0.
+
+---
+
+**Desenvolvido com Terraform e AWS**
