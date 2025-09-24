@@ -6,10 +6,25 @@ Esta solução permite criar um **assistente virtual inteligente** que funciona 
 
 ## Funcionalidades
 
-- **Conversas Naturais**: Responde perguntas em português brasileiro com contexto
-- **Processamento de Áudio**: Transcreve notas de voz automaticamente
-- **Análise de Imagens**: Descreve fotos e identifica objetos
-- **Processamento de Documentos**: Extrai informações de PDFs
+### Conversas Naturais
+- Responde perguntas em português brasileiro
+- Mantém contexto da conversa
+- Entende linguagem natural e gírias
+
+### Processamento de Áudio
+- Transcreve notas de voz automaticamente
+- Responde ao conteúdo transcrito
+- Suporte a múltiplos idiomas
+
+### Análise de Imagens
+- Descreve fotos enviadas
+- Identifica objetos, pessoas, textos
+- Responde perguntas sobre imagens
+
+### Processamento de Documentos
+- Extrai informações de PDFs
+- Resume documentos
+- Responde perguntas sobre o conteúdo
 
 ## Casos de Uso
 
@@ -17,6 +32,7 @@ Esta solução permite criar um **assistente virtual inteligente** que funciona 
 - **Suporte Técnico**: Diagnóstico inicial de problemas
 - **Educação**: Tutor virtual para estudantes
 - **Vendas**: Qualificação de leads e informações de produtos
+- **Assistente Pessoal**: Lembretes, agendamentos, consultas
 
 ## Arquitetura
 
@@ -61,7 +77,7 @@ cp terraform.tfvars.example terraform.tfvars
 4. **Configure o webhook no WhatsApp**
 Use a URL retornada pelo comando anterior no painel do WhatsApp Business API.
 
-## Variáveis de Configuração
+### Variáveis de Configuração
 
 ```hcl
 aws_region = "us-east-1"
@@ -77,6 +93,14 @@ whatsapp_verify_token = "SEU_TOKEN_VERIFICACAO"
 | Desenvolvimento | Testes básicos | $5-10 |
 | Produção | 1000 msgs/dia | $20-50 |
 | Empresarial | Alto volume | Varia conforme uso |
+
+### Detalhamento de Custos
+
+- **Lambda**: ~$0.20 por milhão de requisições
+- **DynamoDB**: ~$1.25 por milhão de leituras
+- **API Gateway**: ~$3.50 por milhão de chamadas
+- **Bedrock**: ~$0.003 por 1K tokens (Claude 3.5)
+- **Transcribe**: ~$0.024 por minuto de áudio
 
 ## Tecnologias Utilizadas
 
@@ -96,7 +120,6 @@ whatsapp_verify_token = "SEU_TOKEN_VERIFICACAO"
 ├── variables.tf               # Variáveis do Terraform
 ├── outputs.tf                 # Outputs da infraestrutura
 ├── lambda_function.py         # Código da função Lambda
-├── requirements.txt           # Dependências Python
 ├── terraform.tfvars.example   # Exemplo de configuração
 ├── deploy.sh                  # Script de deploy
 ├── arquitetura.png           # Diagrama da arquitetura
@@ -110,11 +133,4 @@ Para remover todos os recursos criados:
 ```bash
 terraform destroy
 ```
-
-## Licença
-
-Este projeto está licenciado sob a Licença MIT-0.
-
----
-
-**Desenvolvido com Terraform e AWS**
+**Desenvolvido por Ivan de França**
