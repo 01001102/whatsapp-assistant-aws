@@ -1,0 +1,10 @@
+# Copie este arquivo para terraform.tfvars e configure seus valores
+
+aws_region = "us-east-1"
+project_name = "whatsapp-ai-assistant"
+
+# Token do WhatsApp Business API
+whatsapp_token = "SEU_TOKEN_WHATSAPP_AQUI"
+
+# Token de verificação do webhook (pode ser qualquer valor)
+whatsapp_verify_token = "meu_token_verificacao_123"
